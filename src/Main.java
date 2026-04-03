@@ -19,5 +19,15 @@ public class Main {
         // 4. Ponowne wypisanie informacji, aby sprawdzić czy zmiany zadziałały
         k1.wypiszInfo();
         k3.wypiszInfo();
+
+
+        //Zadanie 2: Czytelnik
+        Czytelnik c1 = new Czytelnik("Jan", "Kowalski", 12345);
+        Czytelnik c2 = new Czytelnik("Anna", "Nowak", 56789);
+
+        System.out.println("Czytelnicy");
+        c1.zwiekszLiczbeWypozyczen();
+        c1.wypiszDane();
+        c2.wypiszDane();
     }
 }
