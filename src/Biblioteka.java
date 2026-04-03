@@ -27,4 +27,42 @@ public class Biblioteka {
             }
         }
     }
+
+    //Zadanie 4: wypożyczenie książki
+    public void wypozyczKsiazke(String tytul, Czytelnik czytelnik) {
+        Ksiazka ksiazka = znajdzKsiazkePoTytule(tytul); // Szukanie książki po tytule
+
+        if (ksiazka != null && ksiazka.isDostepna()) { // Jeśli książka istnieje i jest dostępna to...
+            ksiazka.wypozycz();                       // Zmieniamy stan książki na niedostępna
+            czytelnik.zwiekszLiczbeWypozyczen();      // Dodajemy książkę do konta czytelnika
+            System.out.println("Pomyślnie wypożyczono: " + tytul + " dla: " + czytelnik.getNazwisko());
+        } else {
+            System.out.println("Nie można wypożyczyć książki: " + tytul);
+        }
+    }
+// dodatkowa metoda do zad4
+public Ksiazka znajdzKsiazkePoTytule(String tytul) {
+    for (int i = 0; i < liczbaKsiazek; i++) {
+        // Sprawdzamy, czy tytuł książki w tablicy zgadza się z szukanym
+        if (ksiazki[i].getTytul().equals(tytul)) {
+            return ksiazki[i]; // Zwracamy znalezioną książkę
+        }
+    }
+    return null; // Jeśli pętla się skończy i nic nie znajdzie, zwracamy null
+}
+
+
+    // Metoda realizująca zwrot książki
+    public void zwrocKsiazke(String tytul, Czytelnik czytelnik) {
+        Ksiazka ksiazka = znajdzKsiazkePoTytule(tytul); // Szuka książki
+
+        if (ksiazka != null && !ksiazka.isDostepna()) { // Jeśli książka istnieje i była wypożyczona to...
+            ksiazka.zwroc();                           // Zmieniamy stan na dostępna
+            czytelnik.zmniejszLiczbeWypozyczen();      // Odejmujemy z konta czytelnika
+            System.out.println("Pomyślnie zwrócono: " + tytul);
+        } else {
+            System.out.println("Błąd podczas zwrotu książki: " + tytul);
+        }
+    }
+
 }

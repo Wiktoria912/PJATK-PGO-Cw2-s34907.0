@@ -28,6 +28,9 @@ public Ksiazka(String tytul, String autor, int liczaStron, boolean dostempna){
     public boolean isDostepna() {
         return dostempna;
     }
+    public String getTytul(){
+    return this.tytul;
+    }
 
 }
 

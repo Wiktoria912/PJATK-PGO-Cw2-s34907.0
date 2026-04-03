@@ -30,4 +30,7 @@ public class Czytelnik {
             this.liczbaWypozyczen--;
         }
     }
+    public String getNazwisko(){
+        return this.nazwisko;
+    }
 }

@@ -1,33 +1,34 @@
-public class Main {
-    public static void main(String[] args) {
-// wypisane książki
-        Ksiazka k1 = new Ksiazka("Wiedźmin", "Andrzej Sapkowski", 300, true);
-        Ksiazka k2 = new Ksiazka("Hobbit", "J.R.R. Tolkien", 310, true);
-        Ksiazka k3 = new Ksiazka("Harry Potter", "J.K. Rowling", 400, false);
+public static void main(String[] args) {
+    // 1.Biblioteka na 5 książek
+    Biblioteka biblioteka = new Biblioteka(5);
 
-        // 2. Wypisujemy informacje o książkach przed zmianami
-        System.out.println("--- Stan początkowy ---");
-        k1.wypiszInfo(); // Wywołuje metodę wyświetlającą dane k1
-        k2.wypiszInfo(); //dane k2
-        k3.wypiszInfo(); //dane k3
+    // 2.książki i czytelnik
+    Ksiazka k1 = new Ksiazka("Wiedźmin", "Andrzej Sapkowski", 300, true);
+    Ksiazka k2 = new Ksiazka("Hobbit", "J.R.R. Tolkien", 310, true);
+    Ksiazka k3 = new Ksiazka("Harry Potter", "J.K. Rowling", 400, true);
 
-        // 3. Testujemy metody zmieniające stan obiektu
-        System.out.println("\n--- Testowanie wypożyczenia i zwrotu ---");
-        k1.wypozycz(); // Zmieniamy stan k1 na niedostępna (false)
-        k3.zwroc();    // Zmieniamy stan k3 na dostępna (true)
+    Czytelnik c1 = new Czytelnik("Jan", "Kowalski", 12345);
 
-        // 4. Ponowne wypisanie informacji, aby sprawdzić czy zmiany zadziałały
-        k1.wypiszInfo();
-        k3.wypiszInfo();
+    // 3. Dodajemy książki do biblioteki
+    biblioteka.dodajKsiazke(k1);
+    biblioteka.dodajKsiazke(k2);
+    biblioteka.dodajKsiazke(k3);
 
+    // 4. Scenariusz testowy
+    System.out.println(" Dostępne książki na początku ");
+    biblioteka.wypiszDostepneKsiazki();
 
-        //Zadanie 2: Czytelnik
-        Czytelnik c1 = new Czytelnik("Jan", "Kowalski", 12345);
-        Czytelnik c2 = new Czytelnik("Anna", "Nowak", 56789);
+    System.out.println("\n Wypożyczanie ");
+    biblioteka.wypozyczKsiazke("Wiedźmin", c1);
 
-        System.out.println("Czytelnicy");
-        c1.zwiekszLiczbeWypozyczen();
-        c1.wypiszDane();
-        c2.wypiszDane();
-    }
+    System.out.println("\n  Dostępne po wypożyczeniu ");
+    biblioteka.wypiszDostepneKsiazki();
+    c1.wypiszDane();
+
+    System.out.println("\n  Zwrot książki ");
+    biblioteka.zwrocKsiazke("Wiedźmin", c1);
+
+    System.out.println("\n  Stan końcowy ");
+    biblioteka.wypiszDostepneKsiazki();
+    c1.wypiszDane();
 }
