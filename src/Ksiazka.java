@@ -1,7 +1,7 @@
 public class Ksiazka {
     private String tytul;  //przechowywuje tytuł
     private String autor;
-    private int liczbaStron;
+    private int liczbaStron; //liczba całkowita
     private boolean dostempna; //true=książka jest dostępna, false= wypożyczona
 
 public Ksiazka(String tytul, String autor, int liczaStron, boolean dostempna){

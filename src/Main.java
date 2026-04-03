@@ -1,6 +1,6 @@
 public class Main {
     public static void main(String[] args) {
-
+// wypisane książki
         Ksiazka k1 = new Ksiazka("Wiedźmin", "Andrzej Sapkowski", 300, true);
         Ksiazka k2 = new Ksiazka("Hobbit", "J.R.R. Tolkien", 310, true);
         Ksiazka k3 = new Ksiazka("Harry Potter", "J.K. Rowling", 400, false);
