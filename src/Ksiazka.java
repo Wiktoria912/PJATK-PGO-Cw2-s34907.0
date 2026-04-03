@@ -23,6 +23,12 @@ public Ksiazka(String tytul, String autor, int liczaStron, boolean dostempna){
     public void zwroc(){
         this.dostempna = true;
     }
+
+    // Zadanie 3: metoda sprawdzająca dostępnośc książki
+    public boolean isDostepna() {
+        return dostempna;
+    }
+
 }
 
 
